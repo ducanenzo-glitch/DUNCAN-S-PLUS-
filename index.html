@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUNCAN PLUS | Boutique en ligne</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#171923}
+header{background:#111827;color:white;padding:20px}
+.logo{font-size:27px;font-weight:900;color:#60a5fa}
+header p{color:#cbd5e1;margin-top:5px}
+.hero{background:linear-gradient(130deg,#111827,#2563eb);color:white;padding:35px 22px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{line-height:1.6;color:#e2e8f0}
+.search{padding:18px}
+.search input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+h2{padding:15px 18px}
+.categories{display:flex;gap:10px;padding:5px 15px;overflow-x:auto}
+.categories button{border:0;background:white;padding:12px 17px;border-radius:20px;white-space:nowrap}
+.categories button.active{background:#2563eb;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}
+.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000010}
+.product img{width:100%;height:135px;object-fit:cover;background:#e5e7eb}
+.product .info{padding:12px}
+.product h3{font-size:15px;margin-bottom:8px}
+.price{color:#2563eb;font-weight:bold;font-size:17px;margin-bottom:12px}
+.product button{width:100%;padding:11px;border:0;border-radius:8px;background:#111827;color:white}
+.cart{position:fixed;bottom:15px;right:15px;background:#2563eb;color:white;padding:15px 20px;border:0;border-radius:30px;font-weight:bold;box-shadow:0 4px 15px #0004}
+footer{background:#111827;color:white;text-align:center;padding:30px 15px;margin-top:25px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">DUNCAN PLUS</div>
+<p>Votre destination shopping en ligne</p>
+</header>
+
+<section class="hero">
+<h1>Bienvenue chez DUNCAN PLUS</h1>
+<p>Découvrez nos produits, profitez de nos offres exclusives et commandez facilement en quelques clics.</p>
+</section>
+
+<div class="search">
+<input id="search" placeholder="🔍 Rechercher un produit..." oninput="render()">
+</div>
+
+<h2>Nos catégories</h2>
+<div class="categories" id="categories">
+<button class="active" onclick="category('Tous',this)">Tout</button>
+<button onclick="category('Téléphones',this)">Téléphones</button>
+<button onclick="category('Accessoires',this)">Accessoires</button>
+<button onclick="category('Électronique',this)">Électronique</button>
+</div>
+
+<h2>Nos produits</h2>
+<div class="products" id="products"></div>
+
+<button class="cart" onclick="showCart()">🛒 Panier (<span id="count">0</span>)</button>
+
+<footer>
+<strong>DUNCAN PLUS</strong>
+<p>Qualité • Confiance • Satisfaction</p>
+<p>Votre satisfaction, notre priorité.</p>
+<p>© 2026 DUNCAN PLUS - Tous droits réservés.</p>
+</footer>
+
+<script>
+const items=[
+{name:"Smartphone",price:75000,cat:"Téléphones",img:"https://placehold.co/400x300?text=Smartphone"},
+{name:"Écouteurs Bluetooth",price:10000,cat:"Accessoires",img:"https://placehold.co/400x300?text=Ecouteurs"},
+{name:"Montre connectée",price:15000,cat:"Électronique",img:"https://placehold.co/400x300?text=Montre"},
+{name:"Chargeur rapide",price:5000,cat:"Accessoires",img:"https://placehold.co/400x300?text=Chargeur"}
+];
+let selected="Tous";
+let cart=[];
+
+function category(name,button){
+selected=name;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function render(){
+let query=document.getElementById("search").value.toLowerCase();
+let filtered=items.filter(p=>
+(selected==="Tous"||p.cat===selected)&&p.name.toLowerCase().includes(query)
+);
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}">
+<div class="info">
+<h3>${p.name}</h3>
+<div class="price">${p.price.toLocaleString("fr-FR")} FCFA</div>
+<button onclick="add('${p.name}')">Ajouter au panier</button>
+</div>
+</div>`).join("")||"<p>Aucun produit trouvé.</p>";
+}
+
+function add(name){
+cart.push(name);
+document.getElementById("count").textContent=cart.length;
+alert("Produit ajouté au panier !");
+}
+
+function showCart(){
+if(!cart.length){alert("Votre panier est vide.");return;}
+alert("Votre panier :\n"+cart.join("\n")+"\n\nTotal articles : "+cart.length);
+}
+
+render();
+</script>
+</body>
+</html>
