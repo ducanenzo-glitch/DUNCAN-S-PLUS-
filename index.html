@@ -3,115 +3,342 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUNCAN PLUS | Boutique en ligne</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087849">
+<title>DUNCAN PLUS | Marketplace</title>
 <style>
+:root{
+--green:#087849;--dark:#064b32;--light:#e9f7ef;
+--lime:#b8edca;--white:#fff;--text:#182b23;
+--muted:#718078;--bg:#f3f7f4;--border:#e1ebe4;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#171923}
-header{background:#111827;color:white;padding:20px}
-.logo{font-size:27px;font-weight:900;color:#60a5fa}
-header p{color:#cbd5e1;margin-top:5px}
-.hero{background:linear-gradient(130deg,#111827,#2563eb);color:white;padding:35px 22px}
-.hero h1{font-size:30px;margin-bottom:12px}
-.hero p{line-height:1.6;color:#e2e8f0}
-.search{padding:18px}
-.search input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-h2{padding:15px 18px}
-.categories{display:flex;gap:10px;padding:5px 15px;overflow-x:auto}
-.categories button{border:0;background:white;padding:12px 17px;border-radius:20px;white-space:nowrap}
-.categories button.active{background:#2563eb;color:white}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}
-.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000010}
-.product img{width:100%;height:135px;object-fit:cover;background:#e5e7eb}
-.product .info{padding:12px}
-.product h3{font-size:15px;margin-bottom:8px}
-.price{color:#2563eb;font-weight:bold;font-size:17px;margin-bottom:12px}
-.product button{width:100%;padding:11px;border:0;border-radius:8px;background:#111827;color:white}
-.cart{position:fixed;bottom:15px;right:15px;background:#2563eb;color:white;padding:15px 20px;border:0;border-radius:30px;font-weight:bold;box-shadow:0 4px 15px #0004}
-footer{background:#111827;color:white;text-align:center;padding:30px 15px;margin-top:25px;line-height:1.8}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--dark);color:white;padding:14px 5%;position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:23px;font-weight:900;letter-spacing:-1px}
+.brand span{color:#86e3ae}
+.avatar{width:42px;height:42px;border-radius:50%;background:#b8edca;color:#075c3a;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile{display:flex;align-items:center;gap:9px}
+.profile select{max-width:135px;padding:8px;border-radius:8px;border:0}
+nav{display:flex;gap:9px;overflow:auto;padding-top:13px}
+nav button{border:1px solid #ffffff30;color:white;background:transparent;border-radius:20px;padding:9px 14px;white-space:nowrap;font-size:12px}
+nav button.active{background:#b8edca;color:#075c3a;border-color:#b8edca}
+main{max-width:1100px;margin:auto;padding:18px 4% 85px}
+.hero{background:linear-gradient(120deg,#064b32,#0c9b60);color:white;padding:26px 22px;border-radius:18px;margin-bottom:18px}
+.hero h1{font-size:28px;margin:12px 0}
+.hero p{line-height:1.6;color:#d9f5e4}
+.hero button,.primary{background:#b8edca;color:#064b32;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;margin-top:15px}
+.section-title{font-size:20px;margin:22px 0 13px}
+.search{display:flex;gap:8px;margin:16px 0}
+.search input,.field{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;outline:none}
+.search button,.green{background:var(--green);color:white;border:0;border-radius:9px;padding:12px 16px}
+.categories{display:flex;gap:9px;overflow:auto}
+.categories button{background:white;border:1px solid var(--border);border-radius:22px;padding:10px 15px;white-space:nowrap}
+.categories button.active{background:var(--green);color:white}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.stat{background:white;padding:16px;border-radius:13px;border:1px solid var(--border)}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:9px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:13px;overflow:hidden;border:1px solid var(--border);position:relative}
+.card img{width:100%;height:140px;object-fit:cover;background:#e5eee8}
+.cardbody{padding:12px}
+.card h3{font-size:14px;min-height:34px}
+.price{font-weight:bold;color:var(--green);margin:9px 0}
+.muted{font-size:12px;color:var(--muted)}
+.card button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--green);color:white;margin-top:9px}
+.card .heart{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:white;color:#c03955;margin:0}
+.panel{background:white;padding:17px;border:1px solid var(--border);border-radius:14px;margin:13px 0}
+.panel h3{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field{margin:6px 0 12px}
+label{font-size:13px;font-weight:bold;display:block}
+.btn{border:0;padding:10px 13px;border-radius:8px;background:var(--green);color:white}
+.btn.secondary{background:var(--light);color:var(--dark)}
+.btn.red{background:#fee2e2;color:#b91c1c}
+.btn.small{font-size:12px;padding:8px}
+.listitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.badge{font-size:11px;background:var(--light);color:var(--green);padding:5px 8px;border-radius:20px}
+.avatarline{display:flex;align-items:center;gap:10px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 3%;z-index:15}
+.bottom button{background:none;border:0;color:var(--muted);font-size:11px}
+.bottom span{display:block;font-size:19px;margin-bottom:3px}
+.bottom button.active{color:var(--green);font-weight:bold}
+.hidden{display:none!important}
+.notice{background:#fff7dd;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,1fr)}
+.hero{padding:45px}
+.hero h1{font-size:38px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">DUNCAN PLUS</div>
-<p>Votre destination shopping en ligne</p>
+<div class="head">
+<div class="brand">DUNCAN <span>PLUS</span></div>
+<div class="profile">
+<div class="avatar" id="headAvatar">DP</div>
+<select id="role" onchange="changeRole()">
+<option value="client">Client</option>
+<option value="reseller">Revendeur</option>
+<option value="admin">Administrateur</option>
+</select>
+</div>
+</div>
+<nav id="nav">
+<button class="active" onclick="page('home',this)">Accueil</button>
+<button onclick="page('catalog',this)">Produits</button>
+<button onclick="page('dashboard',this)">Mon espace</button>
+<button onclick="page('account',this)">Mon profil</button>
+</nav>
 </header>
 
+<main>
+<div id="home">
 <section class="hero">
+<span class="badge">MARKETPLACE OFFICIELLE</span>
 <h1>Bienvenue chez DUNCAN PLUS</h1>
-<p>Découvrez nos produits, profitez de nos offres exclusives et commandez facilement en quelques clics.</p>
+<p>Découvrez nos produits, profitez de nos offres et développez votre activité grâce à notre réseau de revendeurs.</p>
+<button onclick="page('catalog')">Découvrir les produits →</button>
 </section>
-
 <div class="search">
-<input id="search" placeholder="🔍 Rechercher un produit..." oninput="render()">
+<input id="searchHome" placeholder="🔍 Rechercher un produit..." oninput="renderProducts()">
+<button onclick="page('catalog')">Voir tout</button>
+</div>
+<h2 class="section-title">Nos catégories</h2>
+<div class="categories" id="homeCats"></div>
+<h2 class="section-title">Produits populaires</h2>
+<div class="grid" id="homeProducts"></div>
 </div>
 
-<h2>Nos catégories</h2>
-<div class="categories" id="categories">
-<button class="active" onclick="category('Tous',this)">Tout</button>
-<button onclick="category('Téléphones',this)">Téléphones</button>
-<button onclick="category('Accessoires',this)">Accessoires</button>
-<button onclick="category('Électronique',this)">Électronique</button>
+<div id="catalog" class="hidden">
+<h2 class="section-title">Notre catalogue officiel</h2>
+<p class="muted">Tous les produits sont proposés par DUNCAN PLUS.</p>
+<div class="search"><input id="searchCatalog" placeholder="Rechercher..." oninput="renderProducts()"></div>
+<div class="categories" id="catalogCats"></div>
+<div class="grid" id="catalogProducts" style="margin-top:15px"></div>
 </div>
 
-<h2>Nos produits</h2>
-<div class="products" id="products"></div>
+<div id="dashboard" class="hidden">
+<h2 class="section-title" id="dashTitle">Mon espace</h2>
+<div id="dashContent"></div>
+</div>
 
-<button class="cart" onclick="showCart()">🛒 Panier (<span id="count">0</span>)</button>
+<div id="account" class="hidden">
+<h2 class="section-title">Mon profil</h2>
+<div class="panel">
+<div class="avatarline">
+<div class="avatar" id="profileAvatar" style="width:65px;height:65px">DP</div>
+<div><strong id="profileName">Visiteur</strong><p class="muted" id="profileType">Client</p></div>
+</div>
+<label style="margin-top:18px">Nom complet</label>
+<input class="field" id="userName" placeholder="Votre nom">
+<label>Photo de profil (URL)</label>
+<input class="field" id="userPhoto" placeholder="https://...">
+<button class="btn" onclick="saveProfile()">Enregistrer mon profil</button>
+</div>
+<div class="panel" id="registerPanel">
+<h3>Devenir revendeur</h3>
+<p class="muted">Demandez l'accès au programme de revendeurs DUNCAN PLUS.</p>
+<label>Nom complet</label>
+<input class="field" id="applyName" placeholder="Votre nom">
+<label>Contact WhatsApp</label>
+<input class="field" id="applyPhone" placeholder="+237...">
+<button class="btn" onclick="applyReseller()">Envoyer ma demande</button>
+<p class="muted" id="applyMessage"></p>
+</div>
+<div class="notice">Cette version est une démonstration. Le choix des rôles ici ne constitue pas une authentification sécurisée.</div>
+</div>
+</main>
 
-<footer>
-<strong>DUNCAN PLUS</strong>
-<p>Qualité • Confiance • Satisfaction</p>
-<p>Votre satisfaction, notre priorité.</p>
-<p>© 2026 DUNCAN PLUS - Tous droits réservés.</p>
-</footer>
+<div class="bottom">
+<button class="active" onclick="page('home',this)"><span>⌂</span>Accueil</button>
+<button onclick="page('catalog',this)"><span>▦</span>Produits</button>
+<button onclick="page('dashboard',this)"><span>▣</span>Espace</button>
+<button onclick="page('account',this)"><span>◉</span>Profil</button>
+</div>
+
+<footer>DUNCAN PLUS © 2026 • Qualité • Confiance • Satisfaction</footer>
 
 <script>
-const items=[
-{name:"Smartphone",price:75000,cat:"Téléphones",img:"https://placehold.co/400x300?text=Smartphone"},
-{name:"Écouteurs Bluetooth",price:10000,cat:"Accessoires",img:"https://placehold.co/400x300?text=Ecouteurs"},
-{name:"Montre connectée",price:15000,cat:"Électronique",img:"https://placehold.co/400x300?text=Montre"},
-{name:"Chargeur rapide",price:5000,cat:"Accessoires",img:"https://placehold.co/400x300?text=Chargeur"}
+const KEY="duncan_plus_demo_v1";
+const defaults=[
+{id:1,name:"Smartphone Android",price:75000,stock:12,cat:"Téléphones",img:"https://placehold.co/500x400?text=Smartphone"},
+{id:2,name:"Écouteurs Bluetooth",price:10000,stock:25,cat:"Électronique",img:"https://placehold.co/500x400?text=Ecouteurs"},
+{id:3,name:"Montre connectée",price:15000,stock:15,cat:"Électronique",img:"https://placehold.co/500x400?text=Montre"},
+{id:4,name:"Sac élégant",price:12000,stock:20,cat:"Mode",img:"https://placehold.co/500x400?text=Sac"},
+{id:5,name:"Chaussures tendance",price:18000,stock:10,cat:"Mode",img:"https://placehold.co/500x400?text=Chaussures"},
+{id:6,name:"Accessoires maison",price:8000,stock:30,cat:"Maison",img:"https://placehold.co/500x400?text=Maison"},
+{id:7,name:"Clavier ordinateur",price:12000,stock:18,cat:"Informatique",img:"https://placehold.co/500x400?text=Clavier"},
+{id:8,name:"Parfum élégant",price:14000,stock:14,cat:"Beauté",img:"https://placehold.co/500x400?text=Parfum"}
 ];
-let selected="Tous";
-let cart=[];
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||null}catch(e){db=null}
+if(!db)db={
+products:defaults,users:[],orders:[],favorites:[],
+cart:[],role:"client",name:"Visiteur",photo:"",
+category:"Tous",margin:10
+};
+let category="Tous";
 
-function category(name,button){
-selected=name;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return Number(n).toLocaleString("fr-FR")+" FCFA"}
+function avatar(name,photo){
+return photo?`<img src="${photo}" onerror="this.style.display='none'">`:((name||"DP").trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase());
 }
-
-function render(){
-let query=document.getElementById("search").value.toLowerCase();
-let filtered=items.filter(p=>
-(selected==="Tous"||p.cat===selected)&&p.name.toLowerCase().includes(query)
-);
-document.getElementById("products").innerHTML=filtered.map(p=>`
-<div class="product">
-<img src="${p.img}" alt="${p.name}">
-<div class="info">
+function page(id,btn){
+["home","catalog","dashboard","account"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+document.querySelectorAll("nav button,.bottom button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="dashboard")dashboard();
+if(id==="account")account();
+}
+function changeRole(){
+db.role=document.getElementById("role").value;save();refresh();page("dashboard");
+}
+function refresh(){
+document.getElementById("role").value=db.role;
+document.getElementById("headAvatar").innerHTML=avatar(db.name,db.photo);
+document.getElementById("profileAvatar").innerHTML=avatar(db.name,db.photo);
+document.getElementById("profileName").textContent=db.name||"Visiteur";
+document.getElementById("profileType").textContent=db.role==="admin"?"Administrateur":db.role==="reseller"?"Revendeur":"Client";
+renderProducts();
+}
+function cats(id){
+let cs=["Tous","Téléphones","Électronique","Mode","Maison","Informatique","Beauté"];
+document.getElementById(id).innerHTML=cs.map(c=>`<button class="${category===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){category=c;renderProducts()}
+function renderProducts(){
+cats("homeCats");cats("catalogCats");
+let q=(document.getElementById("searchHome")?.value||document.getElementById("searchCatalog")?.value||"").toLowerCase();
+let list=db.products.filter(p=>(category==="Tous"||p.cat===category)&&p.name.toLowerCase().includes(q));
+function card(p){
+let resale=Math.round(p.price*(1+db.margin/100));
+let isReseller=db.role==="reseller";
+return `<article class="card">
+<img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/500x400?text=Produit'">
+<div class="cardbody">
 <h3>${p.name}</h3>
-<div class="price">${p.price.toLocaleString("fr-FR")} FCFA</div>
-<button onclick="add('${p.name}')">Ajouter au panier</button>
+<div class="price">${money(p.price)}</div>
+<div class="muted">Stock : ${p.stock}</div>
+${isReseller?`<p class="muted">Prix conseillé : ${money(resale)}<br>Gain estimé : ${money(resale-p.price)}</p>`:""}
+<button onclick="addCart(${p.id})">${isReseller?"Choisir ce produit":"Ajouter au panier"}</button>
+${isReseller?`<button class="btn secondary" onclick="shareProduct(${p.id})">Partager le produit</button>`:""}
+</div></article>`;
+}
+document.getElementById("homeProducts").innerHTML=list.slice(0,4).map(card).join("")||'<p class="empty">Aucun produit.</p>';
+document.getElementById("catalogProducts").innerHTML=list.map(card).join("")||'<p class="empty">Aucun produit.</p>';
+}
+function addCart(id){
+let p=db.products.find(x=>x.id===id);
+if(!p||p.stock<=0)return alert("Produit indisponible.");
+let line=db.cart.find(x=>x.id===id);
+if(line)line.qty++;else db.cart.push({id,qty:1});
+save();alert("Produit ajouté à la sélection !");
+}
+function shareProduct(id){
+let p=db.products.find(x=>x.id===id);
+let url=location.href.split("?")[0]+"?product="+id;
+let msg="Découvrez "+p.name+" chez DUNCAN PLUS : "+url;
+if(navigator.share)navigator.share({title:p.name,text:msg});
+else if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>alert("Lien copié !"));
+else alert(msg);
+}
+function account(){
+document.getElementById("userName").value=db.name==="Visiteur"?"":db.name;
+document.getElementById("userPhoto").value=db.photo||"";
+document.getElementById("registerPanel").classList.toggle("hidden",db.role==="reseller"||db.role==="admin");
+}
+function saveProfile(){
+db.name=document.getElementById("userName").value.trim()||"Visiteur";
+db.photo=document.getElementById("userPhoto").value.trim();
+save();refresh();alert("Profil enregistré.");
+}
+function applyReseller(){
+let name=document.getElementById("applyName").value.trim();
+let phone=document.getElementById("applyPhone").value.trim();
+if(!name||!phone)return alert("Remplissez les deux champs.");
+if(db.users.some(u=>u.phone===phone))return alert("Demande déjà enregistrée.");
+db.users.push({id:Date.now(),name,phone,status:"pending",sales:0});
+save();
+document.getElementById("applyMessage").textContent="Demande enregistrée dans cette démonstration. Attendez l'approbation de l'administrateur.";
+}
+function dashboard(){
+let el=document.getElementById("dashContent");
+document.getElementById("dashTitle").textContent=db.role==="admin"?"Administration DUNCAN PLUS":db.role==="reseller"?"Espace revendeur":"Espace client";
+if(db.role==="admin"){
+el.innerHTML=`
+<div class="stats">
+<div class="stat"><small>Produits</small><strong>${db.products.length}</strong></div>
+<div class="stat"><small>Revendeurs</small><strong>${db.users.filter(u=>u.status==="approved").length}</strong></div>
+<div class="stat"><small>Demandes</small><strong>${db.users.filter(u=>u.status==="pending").length}</strong></div>
+<div class="stat"><small>Commandes</small><strong>${db.orders.length}</strong></div>
 </div>
-</div>`).join("")||"<p>Aucun produit trouvé.</p>";
+<div class="panel"><h3>Ajouter un produit officiel</h3>
+<label>Nom du produit</label><input class="field" id="pn" placeholder="Ex : iPhone 13">
+<label>Prix de base (FCFA)</label><input class="field" id="pp" type="number" placeholder="75000">
+<label>Stock disponible</label><input class="field" id="ps" type="number" placeholder="10">
+<label>Catégorie</label><select class="field" id="pc"><option>Téléphones</option><option>Électronique</option><option>Mode</option><option>Maison</option><option>Informatique</option><option>Beauté</option></select>
+<label>Photo du produit (URL)</label><input class="field" id="pi" placeholder="https://...">
+<button class="btn" onclick="addProduct()">Ajouter au catalogue</button></div>
+<div class="panel"><h3>Paramètres de revente</h3>
+<label>Marge de revente autorisée (%)</label>
+<input class="field" id="margin" type="number" min="0" max="200" value="${db.margin}">
+<button class="btn" onclick="setMargin()">Enregistrer la marge</button></div>
+<div class="panel"><h3>Gestion des produits</h3>${db.products.map(p=>`<div class="listitem"><div><strong>${p.name}</strong><p class="muted">${money(p.price)} • Stock ${p.stock}</p></div><button class="btn red small" onclick="deleteProduct(${p.id})">Supprimer</button></div>`).join("")||"Aucun produit"}</div>
+<div class="panel"><h3>Demandes de revendeurs</h3>${db.users.map(u=>`<div class="listitem"><div class="avatarline"><div class="avatar">${avatar(u.name)}</div><div><strong>${u.name}</strong><p class="muted">${u.phone} • ${u.status}</p></div></div>${u.status==="pending"?`<button class="btn small" onclick="approve(${u.id})">Approuver</button>`:`<span class="badge">Accepté</span>`}</div>`).join("")||"Aucune demande"}</div>
+<div class="panel"><h3>Commandes enregistrées</h3>${db.orders.map(o=>`<div class="listitem">${o.name} • ${money(o.total)}<span class="badge">${o.status}</span></div>`).join("")||"Aucune commande"}</div>`;
+}else if(db.role==="reseller"){
+let approved=db.users.some(u=>u.name===db.name&&u.status==="approved");
+el.innerHTML=approved?`
+<div class="panel avatarline"><div class="avatar">${avatar(db.name,db.photo)}</div><div><strong>${db.name}</strong><p class="muted">Revendeur approuvé</p></div><span class="badge">Actif</span></div>
+<div class="stats"><div class="stat"><small>Produits</small><strong>${db.products.length}</strong></div><div class="stat"><small>Ventes</small><strong>0</strong></div><div class="stat"><small>Marge</small><strong>${db.margin}%</strong></div><div class="stat"><small>Gains simulés</small><strong>0</strong></div></div>
+<div class="panel"><h3>Ton catalogue officiel</h3><p class="muted">Choisis un produit et partage-le avec tes clients.</p><button class="btn" onclick="page('catalog')">Voir les produits</button></div>
+<div class="notice">Tes revenus seront calculés sur les ventes réellement confirmées. Le suivi réel et les paiements nécessitent un serveur sécurisé.</div>`:
+`<div class="panel"><h3>Accès en attente</h3><p>Ton compte revendeur doit être approuvé par DUNCAN PLUS avant de pouvoir vendre.</p><button class="btn" onclick="page('account')">Compléter mon profil</button></div>`;
+}else{
+el.innerHTML=`<div class="panel"><h3>Bienvenue ${db.name}</h3><p>Explore le catalogue officiel et découvre nos produits.</p><button class="btn" onclick="page('catalog')">Faire mes achats</button></div><div class="panel"><h3>Mes achats</h3><p class="muted">Tes commandes confirmées apparaîtront ici après connexion au système de commande.</p></div>`;
 }
-
-function add(name){
-cart.push(name);
-document.getElementById("count").textContent=cart.length;
-alert("Produit ajouté au panier !");
 }
-
-function showCart(){
-if(!cart.length){alert("Votre panier est vide.");return;}
-alert("Votre panier :\n"+cart.join("\n")+"\n\nTotal articles : "+cart.length);
+function addProduct(){
+let name=document.getElementById("pn").value.trim();
+let price=Number(document.getElementById("pp").value);
+let stock=Number(document.getElementById("ps").value);
+let cat=document.getElementById("pc").value;
+let img=document.getElementById("pi").value.trim()||"https://placehold.co/500x400?text=Produit";
+if(!name||price<=0||stock<0)return alert("Vérifiez le nom, le prix et le stock.");
+db.products.unshift({id:Date.now(),name,price,stock,cat,img});
+save();dashboard();renderProducts();alert("Produit ajouté !");
 }
-
-render();
+function deleteProduct(id){
+if(!confirm("Supprimer ce produit ?"))return;
+db.products=db.products.filter(p=>p.id!==id);
+save();dashboard();renderProducts();
+}
+function setMargin(){
+let m=Number(document.getElementById("margin").value);
+if(m<0||m>200)return alert("Choisissez une marge entre 0 et 200 %.");
+db.margin=m;save();dashboard();renderProducts();
+}
+function approve(id){
+let u=db.users.find(x=>x.id===id);
+if(u){u.status="approved";save();dashboard();alert("Revendeur approuvé.");}
+}
+refresh();
+if(new URLSearchParams(location.search).has("product")){
+page("catalog");
+document.getElementById("searchCatalog").value="";
+}
 </script>
 </body>
 </html>
